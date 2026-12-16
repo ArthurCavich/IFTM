@@ -1,12 +1,20 @@
 # Relatório — Estudo de caso EventosIF 2.1
 
-**Aluno(a):**  **Matrícula:**  **Turma:** 
+**Aluno(a):** Arthur Santana Cavichioli **Matrícula:** 42569325856 **Turma:** 
 
 ---
 
 ## Etapa 0 — Medição inicial
 
-Cole aqui o conteúdo de `medicoes/ultima-bancada.md` da primeira execução (antes de qualquer correção).
+# Bancada de medição — 09/10/2026, 20:45:13
+
+Matrícula: 42569325856 · eventos na massa de dados: 2356 · Node v25.9.0
+
+| Interação | Tempo (ms) | Renders de ItemEvento | Renders de ListaEventos |
+|---|---:|---:|---:|
+| 1. Abrir a aba Eventos | 1143 | 2356 | 1 |
+| 2. Digitar "progra" (6 teclas) | 1333 | 2891 | 6 |
+| 3. Favoritar o primeiro evento da lista | 280 | 178 | 1 |
 
 ---
 
@@ -16,7 +24,7 @@ Cole aqui o conteúdo de `medicoes/ultima-bancada.md` da primeira execução (an
 
 | Chamado | Consegui reproduzir? Como? | Minha hipótese (arquivo e linha) | Como vou provar |
 |---|---|---|---|
-| C1 | | | |
+| C1 |  |  |  |
 | C2 | | | |
 | C3 | | | |
 | C4 | | | |

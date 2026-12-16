@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Chat em tempo real</title>
+	<style>
+		:root {
+			font-family: system-ui, Arial, sans-serif;
+			color: #202124;
+			background: #f5f7fa;
+		}
+
+		body {
+			max-width: 800px;
+			margin: 2rem auto;
+			padding: 0 1rem;
+		}
+
+		h1 {
+			font-size: 1.6rem;
+		}
+
+		.row {
+			display: flex;
+			gap: .5rem;
+			margin: .75rem 0;
+		}
+
+		input, button {
+			box-sizing: border-box;
+			padding: .65rem .75rem;
+			font: inherit;
+		}
+
+		input {
+			min-width: 0;
+			flex: 1;
+		}
+
+		button {
+			cursor: pointer;
+		}
+
+		button:disabled {
+			cursor: not-allowed;
+			opacity: .55;
+		}
+
+		#log {
+			border: 1px solid #d5d9df;
+			border-radius: .4rem;
+			background: white;
+			padding: 1rem;
+			height: 320px;
+			overflow: auto;
+			overflow-wrap: anywhere;
+		}
+
+		#log p {
+			margin: 0 0 .55rem;
+		}
+
+		.status {
+			color: #59636e;
+			font-style: italic;
+		}
+
+		@media (max-width: 560px) {
+			.row {
+				flex-wrap: wrap;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Chat em tempo real (Spring + STOMP)</h1>
+		<div class="row">
+			<label for="username">Seu nome</label>
+			<input id="username" autocomplete="nickname" placeholder="Seu nome">
+			<button id="connectBtn" type="button">Conectar</button>
+			<button id="disconnectBtn" type="button" disabled>Desconectar</button>
+		</div>
+		<form class="row" id="messageForm">
+			<label for="message">Mensagem pública</label>
+			<input id="message" placeholder="Digite uma mensagem" autocomplete="off" disabled>
+			<button id="sendPublicBtn" type="submit" disabled>Enviar</button>
+		</form>
+		<div id="log" role="log" aria-live="polite" aria-label="Mensagens do chat"></div>
+	</main>
+
+	<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+	<script>
+		let stompClient = null;
+		let connected = false;
+
+		const usernameInput = document.getElementById('username');
+		const messageInput = document.getElementById('message');
+		const connectButton = document.getElementById('connectBtn');
+		const disconnectButton = document.getElementById('disconnectBtn');
+		const sendButton = document.getElementById('sendPublicBtn');
+
+		function log(text, isStatus = false) {
+			const entry = document.createElement('p');
+			entry.className = isStatus ? 'status' : '';
+			entry.textContent = text;
+			const logElement = document.getElementById('log');
+			logElement.appendChild(entry);
+			logElement.scrollTop = logElement.scrollHeight;
+		}
+
+		function setConnected(value) {
+			connected = value;
+			connectButton.disabled = value;
+			disconnectButton.disabled = !value;
+			messageInput.disabled = !value;
+			sendButton.disabled = !value;
+			usernameInput.disabled = value;
+		}
+
+		function connect() {
+			const username = usernameInput.value.trim();
+			if (!username) {
+				log('Informe seu nome antes de conectar.', true);
+				usernameInput.focus();
+				return;
+			}
+
+			const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+			const socket = new WebSocket(`${protocol}//${window.location.host}/ws`);
+			stompClient = Stomp.over(socket);
+			stompClient.connect({}, () => {
+				setConnected(true);
+				stompClient.subscribe('/topic/public', (frame) => {
+					const message = JSON.parse(frame.body);
+					const time = message.dataHora
+						? new Date(message.dataHora).toLocaleTimeString()
+						: '';
+					log(`[${message.tipoMensagem}] ${message.origem || ''}: ${message.texto || ''} ${time}`);
+				});
+				stompClient.send('/app/chat.join', {}, JSON.stringify({ origem: username }));
+				log(`Conectado como ${username}.`, true);
+			}, (error) => {
+				log(`Erro de conexão: ${error}`, true);
+				setConnected(false);
+				stompClient = null;
+			});
+		}
+
+		function disconnect() {
+			if (!stompClient || !connected) {
+				return;
+			}
+
+			const client = stompClient;
+			client.send('/app/chat.leave', {}, JSON.stringify({ origem: usernameInput.value.trim() }));
+			client.disconnect(() => log('Desconectado.', true));
+			stompClient = null;
+			setConnected(false);
+		}
+
+		document.getElementById('messageForm').addEventListener('submit', (event) => {
+			event.preventDefault();
+			const text = messageInput.value.trim();
+			if (!stompClient || !connected || !text) {
+				return;
+			}
+
+			stompClient.send('/app/chat.send', {}, JSON.stringify({
+				origem: usernameInput.value.trim(),
+				texto: text
+			}));
+			messageInput.value = '';
+			messageInput.focus();
+		});
+
+		connectButton.addEventListener('click', connect);
+		disconnectButton.addEventListener('click', disconnect);
+	</script>
+</body>
+</html>

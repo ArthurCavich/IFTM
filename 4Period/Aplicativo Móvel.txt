@@ -1,0 +1,19 @@
+Aplicativo Móvel
+
+um componente no react pode receber apenas 1 argumento do tipo objeto 
+
+objeto no style é passado {{}}
+
+é JSX com JS
+
+toda propriedade css tem parâmetros default.
+
+para aplicar mais de um estilo no componente, separa em uma lista.
+
+&& é & curto circuito, mais diretivo
+
+Altura e Largura não precisam de medidas tipo px ou outro.
+
+Dimensão flexível: eu configuro o flex
+
+Imutabilidade em React. Ele tá revisando Array no JS

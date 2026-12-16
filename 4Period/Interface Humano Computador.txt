@@ -1,0 +1,29 @@
+Interface Humano Computador
+
+27/08/2026
+
+todo conteúdo do site DEVE ser operador por um teclado
+
+Técnicas de varredura
+
+1. criar títulos e ou subtítulos - extrair o máximo possível do texto corrido. (pode destacar o título com tamanho, cor, fonte, uso de ícones semânticos, etc).
+por exemplo: 1. formação acadêmica, 2. experiências profissionais, 3. O que faz atualmente?
+
+2 - fragmentar parágrafos grandes em parágrafos menores com base nos títulos. Parágrafos curtos objetivos. 
+
+3 - destacar as palavras chave. Ex: colocar em negrito, mudar o cor, utilizar o itálico. destacar precisa ter sequencia lógica nas palavras. Caso seja uma palavra que carece de mais informações, insira um link para que a pessoa saiba mais informações.
+
+4 - em relação aos parágrafos, definir espaçamento entre as linhas! lign-height
+
+5 - uso de caixas para aproveitar espaço e horizontalizar a disponibilização das informações
+
+6 - uso de listas pra ordenar 
+
+7 - uso de recursos para exibir informações adicionais (details)
+
+8 - uso de imagens, sensação visual que reforçam o texto da caixa: por exemplo, um texto que começa com o título "On-line" coloca uma imagem ao lado esquerdo com uma tela virtual
+
+9 - uso de linhas ou tarjas para separar os conteúdos!
+
+10 - espaçamento entre os parágrafos, maiores.
+

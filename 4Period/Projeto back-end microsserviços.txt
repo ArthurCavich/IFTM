@@ -1,0 +1,83 @@
+Projeto back-end microsserviços e nosql
+
+app de mentoria do uberhub - projeto de extensão.
+
+tem que dominar REST e JPA para fazer essa disciplina. Vai utilizar o SPRING DATA.
+
+101 horários - teremos projeto de extensão
+
+microsserviços é uma forma de arquitetura + nosql com mongoDB junto com o Gustavo na segunda
+
+aqui vamos usar o springboot pra chamar o mongoDB. Como se fosse o JPA
+
+vamos ver conteinerização com DOCKER 
+
+serviço de mensageria com rabbit mq
+
+configuração de estrutura de nuvem- AZURE
+
+Desenvolvimento de um projeto do início até o fim da implantação. Essa disciplina é o topo do back-end. Aqui vamos aprender a implantar um sistema back end do inicio ao fim mesmo.
+
+front end vai ser no dispositivo móvel com o edson
+
+tudo que a gente for subir de serviço, vai ser tudo no Docker.
+
+Docker composse é subir todos os dockers juntos.
+
+vamos começar desfragmentando o monolito para microsserviços, depois usar muito Docker e 
+
+um sistema todo num spring boot só é monolítico... agora vamos desfragmentar
+
+processo de desenvolvimento veio do waterfall, agile e hoje é devops
+
+kubernets, gerenciam vários containers 
+
+------------------------------05/08------------------------------
+
+o certo é uma máquina devolver json pra outra máquina tratar o front end. Por isso nesse período vamos tratar com o mesmo sistema dividido em várias máquinas.
+Quando é tudo num servidor só, fica muito difícil fazer manutenção.
+GMUD é uma reunião que o que você está criando e alterando não impacta no negócio e defender isso.
+
+microserviços são sistemas pequenos substituindo o sistema grande que é fragmentado.
+eles podem ser fracamente acoplados, se quiser, pode até ser em repositórios diferentes.
+esses sistemas são sistemas comunicando com outros sistemas.
+API Gateway é onde bate todas as requisições e ele direciona para o sistema correto.
+daí vem o Docker com Docket Compose. Microsserviço solta um JSON REST para comunicar, um sistema não sabe como funciona o arcabouço do outro sistema.
+Extensão .yml é onde sobe todo o sistema, com todos os microsserviços.
+A vantagem dos microsserviços, é que pode ser em multi linguagem. É facilmente escalável. Implantação é independente. Pra refatorar é fácil, porque não depende de outro microsserviço.
+
+A separação de um sistema monolítico é por lógica, ligado a regra de negócio.
+O projeto vai ser multi-repo, um pra cada grupo.
+
+Cada microsserviço é um localhost com porta diferente.
+Quando usa APIGatewat, usa somente um ponto de acesso.
+API gateway é pra cada parte do negócio, por exemplo, pra loja, um apigateway que 
+comunica e outro apigateway para o sistema de RH, por exemplo.
+
+------------------------------12/08------------------------------
+
+@Configuration - 
+@Bean - na hora que spring subira dependência da classe, ele 
+
+02/09/2026
+
+CONTEINER!
+
+É possível empacotar cada aplicação em um ambiente padronizado para execução.
+Cada microsserviço funciona em um ambiente isolado.
+
+
+------------------------------16/09------------------------------
+
+hypervisor
+
+container usa o mesmo kernerl, deixa mais rápido.
+mantém arquivos pra cada container
+
+Dickerfile - arquivo yaml
+Imagem - baixa do servidor - por ex: preciso do mysql 8.4, imagem do programa
+Contêiner - instância dessa imagem. Como se fosse um objeto da classe. 
+
+Da pra ter vários conteiners pra cada imagem.
+
+no yaml o volume é muito importante pra quando o contêiner cair, manter os dados persistentes.

@@ -1,0 +1,43 @@
+1 - utilizar máscaras, que preenche alguns pontos que eu preciso automaticamente, por exemplo CPF coloca o . automaticamente, telefone coloca o parênteses e traço. Mais eficiente é mais rápido.
+
+2 - disponibilize a unidade de medida na interface, para o usuário saber o que ele precisa colocar. Geralmente coloca no final para saber o que colocar.
+
+3 - quando esperado um campo pré definido, disponibilizar o formato esperado ao lado, por exemplo (dd/mm/aaaa) - tem que ser informação complementar, SEM USAR PLACEHOLDER.
+
+4 - conjunto pré definido. Por ex: estado civil (já sei os possíveis valores para o campo) - lista, maior que 4. se for menor que 4, radio button. SE EU SEI A MAIORIA E AINDA ASSIM PRECISO INSERIR UM "OUTRO"
+
+5 - não permita que o usuário coloque um dado que o sistema mesmo pode calcular para ele, isso reduz retrabalho.
+
+6 - rótulos de campos não comuns aos usuários, deverão conter próximo ao campo, um sistema de ajuda! por ex: senha forte (explicar o que compõe uma senha forte)
+
+7 - sinalização clara de preenchimento de campos obrigatórios com asterisco e uso de vermelho para destacar. O autor diz que, para interfaces, você adverte primeiro o significado do asterisco. Usado do lado esquerdo e com cor de destaque (vermelho é mais usado para alertar, ter atenção)
+
+8 - filtrar o dado inserido pelo usuário, por exemplo: número de casa, só permitir inserir número. Caso ele insira letra, a aplicação deve SINALIZAR INSTANTANEAMENTE que é para escrever número. NUNCA deixar sem notificar por uma mensagem.
+
+9 - agrupar os campos por afinidade, no forms do google são seçoes e inserir rótulos para deixar claro o que significa os dados de cada grupo.
+
+10 - formulários com nome e sobrenome separados, utilizar "Primeiro nome" para sinalizar que é somente o nome e o outro campo como "sobrenome"
+
+11 - ordem de tabulação de cima pra baixo da esq pra direita. Pra inserir no HTML, usa dentro do input, o typeIndex com o número
+
+12 - preenchimento de informações a partir de outras, por exemplo, selecionar a marca do carro primeiro e depois habilitar a caixa dos carros daquela marca. Em caso de acessibilidade, colocar um botão depois de selecionar a marca.
+
+13 - habilitação progressiva, só vai habilitar continuidade depois que o usuário clicar antes em outro botão. É usado quando tem muitos elementos na página. (responsive enabling) TORNE INACESSÍVEL AO USUÁRIO AS ENTRADAS E USUÁRIO DESNESSÁRIOS.
+
+14 - quando for um campo muito grande, dividir em blocos para auxiliar no preenchimento e sempre deixar contínuo, sem travar no bloco para não ter que usar o tab ou mouse.
+
+15 - deixar o campo preenchido em foco, por exemplo, está escrevendo o nome, o campo fica destacado de outra cor. Borda, cor de fundo, sombreamento ou negrito.
+
+16 - reforço positivo para o usuário quando ele submeter os dados no final. Por ex: deixa uma mensagem "Dados cadastrados com sucesso". REFORÇO POSITIVO!
+
+17 - botão confirmando a ação de submissão, por exemplo, enviar, excluir ou alterar. E, depois que perguntar a confirmação, deixar em foco o "cancelar" para não induzir a pessoa a confirmar, para ter certeza que ele quer fazer a ação que ele quer fazer.
+
+18 - evite disponibilizar opções avançadas com informações básicas.
+
+19 - ao clicar no botão de confirmar, validar os campos se foram realmente preenchidos e sinalizar caso não tenham sido.
+
+20 - 
+
+21 - 
+
+22 - 

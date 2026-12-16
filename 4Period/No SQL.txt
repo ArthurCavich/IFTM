@@ -1,0 +1,52 @@
+No SQL
+
+MongoDB, Cassandra, neo4js, 
+
+no sql ou bd não relacional.
+é diferente do sql padrão que armazena dados de formas diferentes como grafos, ou colunas largas... Então, escolher vai de acordo com o que a aplicação faz. Por exemplo, uma rede social que armazena vários dados diversos em grande volume de dados. Hoje podemos armazenar foto, vídeo, link, texto... uma gama diversa de dados.
+
+
+foi criado o db relacional é
+persistente
+concorrência 
+
+
+conceito de FIFO de FILO - estrutura de dados.
+
+Teorema de CAP
+
+representa o principio fundamentla para compreender a arquitetura e as limitações na escolha de uma base de dados, é um acrônimo para:
+
+Consistency
+Availability
+Partition Tolerance
+
+a estrutura física no nosql faz diferença
+
+eric brewer da universidade da Califórnia que propôs o nosql dentro de uma conferência com finalidade para trabalharem com sistema que não utilizam sql
+
+outras duas importantes são os modelos
+
+ACID 
+Atomicity - assegura que cada transação seja como uma unidade indivisível. O todo precisa ser feito para que garanta atomicidade.
+
+Consistency - todas as transações conduzam o banco de dados de um estado consistente para outro estado igualmente consistente. Na prática, evita dados corrompidos ou inválidos, garantindo que o dado sai e chega integro, 
+
+Isolation - capacidade da transação operar de forma independente sem dependenr de outra 
+
+Durability - garante que a transação realizada, permanecerá permanentemente.
+
+e 
+
+BASE ??? o que é?
+
+
+24 DE AGOSTO DE 2026
+
+as chaves no mongodb podem ser qualquer coisa, texto, número ou binário...
+normalização de tabelas é um processo de design do banco de dados.
+
+arquitetura distribuída: mantém funcionando de forma distribuída.
+escalabilidade: scalling up e scalling down - capacidade do hardware para manter as instancias 
+
+num conjunto de réplicas, preciso ter no mínimo 3 instâncias, 1 vai ser o primary e os dois serão secundarys

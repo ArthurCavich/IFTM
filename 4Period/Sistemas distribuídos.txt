@@ -1,0 +1,145 @@
+Sistemas distribuídos
+
+entender os conceitos de sistemas distribuídos
+101 horas de aula
+
+um sistema está em diversas máquinas é considerado 
+
+sistema distribuído chamado XEN
+
+load balance
+
+tem características especificas pra saber se ele é distribuído 
+
+conceito de elasticidade
+
+vamos trabalhar com Docker
+ 
+controle de concorrência, threads
+
+protobuff
+
+web socket
+
+conceitos de sistemas distribuídos 
+
+escalabilidade - 
+
+GRPC é da google
+
+Andrew Tanenbaum - avô do Linux... Linus inspirou nele. Ele fez um livro sobre sistemas operacionais
+
+sistemas transparentes são aqueles que você não sabe quantas camadas você está acessando para ter acesso à informação
+
+internet, aplicações intranet e serviços de computação em nuvem
+
+tudo isso pra atender milhões de usuários 
+reduzir tempo de resposta
+aumentar disponibilidade
+compartilhar recursos
+reduzir custos
+aproximar serviços dos usuários
+
+DNE - base de cep do correio
+
+dependendo do número de usuários que eu tenho, eu aumento o número de máquinas 
+
+vertical - melhora uma máquina para funcionar
+
+horizontal - é colocar mais máquinas pra funcionar junto
+
+e escalabilidade de software revendo código
+
+MAP REDUCE - é quando eu gerencio as requisições entre as máquinas
+
+---------------------------------04/08/2026---------------------------------
+
+IAAS - infraestrutura como serviço
+PAAS - plataforma como serviço
+SAAS - serviço como serviço
+
+quick ip - futuro de conexão IP
+
+TEOREMA CAP em sistemas distribuídos é igual no banco de dados: eu só consigo escolher dois, dependendo do serviço.
+
+Não é possível ter os três, infelizmente, porquê não vai ficar boa a aplicação, infelizmente não tem como, ainda com computação atual. 
+
+banco de dados relacional traz muita consistência e ele tem um preço computacional.
+
+sistemas centralizados funcionavam porque um sistema processador que gerencia memória, periféricos e terminais conectados. Usado por sistemas pequenos. Com poucos acessos.
+
+
+- Sistema Distribuído: uma parte do sistema não é você que controla. Quanto mais pessoas acessam ao mesmo tempo, mais complexo ele fica. No caso, quando um sistema tem a capacidade de enviar e receber mensagem de outro sistema através de um nó, ele já é considerado um Sistema Distribuído.
+
+a CPU é muito rápida, os outros componentes não conseguem acompanhar, por isso ele é multi thread. Ele faz parte de uma requisição, para, começa outra, 
+
+socket é uma conexão entre as máquinas com um protocolo próprio. Geralmente em HTTP, JSON. 
+
+P2P quando a máquina é cliente e também servidor. os Peers se comunicam diretamente uns com os outros.
+
+
+25 DE AGOSTO DE 2026
+
+todo processo é dividido em threads que são filas. isso melhor performance, escalabilidade, desempenho, 
+
+aula sobre threads, preciso entender tudo!
+MUTEX E THREADS - ESTUDAR!
+Monitores, semáforos e Locks - muito importante estudar porque
+CONCEITO DE BUFFER - ELE PRÉ CARREGA PRA NÃO HAVER INSTABILIDADE 
+
+quando o buffer ta cheio a thread "dorme"
+
+DEAD LOCK - quando uma thread morre
+
+fila é uma conceito muito importante, você consegue configurar o que é prioridade 
+
+MONITOR - você usa o synchronized (tudo que fica dentro do método é crítico)
+método wait() - libera a thread pra bloquear ficando em espera porque está vazio. Não tem sleep no java.
+
+notify() - acorda uma única thread que estava vazia
+
+notifyAll() - acorda todas as threads que estão aguardando o buffer, acorda todos desse processo.
+
+SEMÁFOROS - limita a quantidade de threads que roda ao mesmo tempo.
+
+DOWN e UP - o que está entre down e up mutex é a zona crítica, só roda uma thread.
+é mais fácil dar bug na hora de programas. É mais antigo, mas é usado em alguns casos tbm.
+
+01/09/2026
+
+MONITORES É MUITO DO JAVA.
+
+SEMÁFORO É MAIS CLÁSSICO, TÉCNICA MAIS CLÁSSICA. IMITANDO O QUE FOI FEITO EM C.
+
+LOCKS É MAIS MODERNO. LOCK EM JAVA É DIFERENTE DE UMA LINGUAGEM DE ALTO NÍVEL. 
+
+problema do consumidor produtor 
+
+race condition - dependendo da execução, da dead lock.
+
+Regiões críticas: só uma thread pra executar por vez. - Os monitores tem o comando "synchronized" na assinatura do método ou no trecho do código. Ele é uma palavra reservada do Java. 
+É uma boa prática separar a parte do método que é crítico em um método só.
+
+LOCK - o controle é explícito pelo comando lock e unlock.
+
+reentrância de locks, o que é? não entendi...
+
+o exercício são 9 projetos, 3 pra cada case.
+
+15/09/2026
+
+Sockets utilizam Camadas de Rede. Socket é muito antigo, na conexão de rede, ele conecta por debaixo dos panos. 
+
+Rest > HTTP > TCP/IP > envia via socket 
+Socket já é do sistema operacional, a linguagem Java usa os recursos do S.O. pra alto nível.
+
+Por exemplo: workbench conecta com o xampp através de protocolo próprio mas é feito através do socket.
+
+Camada de transporte e camada de rede.
+
+utiliza o IP para identificar a máquina. Endereço MAC é o endereço físico da máquina.
+
+
+Camada de Enlace e camada física.
+
+Existem dois tipos de Sockets - TCP(fluxo) e UDP(datagrama)
